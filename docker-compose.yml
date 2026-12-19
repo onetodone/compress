@@ -109,6 +109,7 @@ services:
         COPY packages/shared packages/shared
         COPY apps/web apps/web
         ARG NEXT_PUBLIC_API_URL
+        ARG NEXT_PUBLIC_AGENCY_URL
         ARG NEXT_PUBLIC_USE_EMULATORS
         ARG NEXT_PUBLIC_FIREBASE_API_KEY
         ARG NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
@@ -120,6 +121,7 @@ services:
         COPY --from=build /app/apps/web/out /usr/share/nginx/html
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+        NEXT_PUBLIC_AGENCY_URL: ${NEXT_PUBLIC_AGENCY_URL}
         NEXT_PUBLIC_USE_EMULATORS: 'true'
         NEXT_PUBLIC_FIREBASE_API_KEY: demo-api-key
         NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: demo-onetodone-compress.firebaseapp.com
