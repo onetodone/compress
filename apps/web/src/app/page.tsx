@@ -15,6 +15,7 @@ import { JobCard } from '@/components/job-card'
 import { ListToolbar, type UploadTotals } from '@/components/list-toolbar'
 import { PresetPicker } from '@/components/preset-picker'
 import { QuotaMeter } from '@/components/quota-meter'
+import { SiteFooter } from '@/components/site-footer'
 import { TelegramLoginNotice } from '@/components/telegram-login-notice'
 import { type SessionUser, useAuthUser } from '@/hooks/use-auth-user'
 import { useJobHistory } from '@/hooks/use-job-history'
@@ -68,6 +69,8 @@ export default function HomePage() {
       ) : (
         <DropZone disabled hint="Starting a session…" limits={null} onFiles={() => undefined} />
       )}
+
+      <SiteFooter />
     </main>
   )
 }
